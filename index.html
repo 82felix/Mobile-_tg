@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Telegram Mini App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="user-info">
+                <img id="user-photo" src="https://via.placeholder.com/50" alt="User">
+                <div>
+                    <h2 id="user-name">Foydalanuvchi</h2>
+                    <p id="user-status">Online</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <div class="card-info">
+                    <h3>Balans</h3>
+                    <p>$1,250.00</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎮</div>
+                <div class="card-info">
+                    <h3>O'yinlar</h3>
+                    <p>Yangi sarguzashtlar</p>
+                </div>
+            </div>
+
+            <button class="action-btn" id="send-data">Ma'lumot yuborish</button>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Mening Mini Appim</p>
+        </footer>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Ilovani to'liq ekranga yoyish
+
+        // Telegramdan foydalanuvchi ma'lumotlarini olish
+        if (tg.initDataUnsafe.user) {
+            document.getElementById('user-name').innerText = tg.initDataUnsafe.user.first_name;
+            if (tg.initDataUnsafe.user.photo_url) {
+                document.getElementById('user-photo').src = tg.initDataUnsafe.user.photo_url;
+            }
+        }
+
+        // Tugma bosilganda Telegramga ma'lumot qaytarish
+        document.getElementById('send-data').addEventListener('click', () => {
+            tg.sendData("Tugma bosildi!"); 
+            tg.close(); // Ilovani yopish
+        });
+    </script>
+</body>
+</html>
